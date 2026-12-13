@@ -17,5 +17,6 @@ Zero Latitude is presented first as an AI lab for companies in Ecuador (principl
 - Only describe Walk-in Count features that exist in the app today.
 - Marco's Stanford credential is Stanford Online's CS329A Self-Improving AI Agents. Describe it exactly that way; don't mention Stanford GSB or use Stanford logos.
 - Team photos: replace the `.avatar` initials with `<img src="/marco.jpg" alt="Marco Fiallo">` (see the comments in `index.html`).
+- Commits must be authored as `zerolatitudeai <zerolatitudeai@gmail.com>`. The Vercel team is on the free Hobby plan, which won't deploy commits from any other author.
 - Pushing to `main` publishes the site immediately.
 - Check the page still works on a phone (around 375px wide) after layout changes.
