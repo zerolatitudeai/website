@@ -1,171 +1,337 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero Latitude</title>
-<meta name="description" content="Zero Latitude builds Walk-in Count: fast walk-in cooler inventory for hotels and restaurants. Count, receive, track butchery yields and get low-stock alerts.">
+<meta name="description" content="Zero Latitude es un laboratorio de inteligencia artificial en Ecuador. Diseñamos y construimos infraestructura de IA segura para empresas, donde las personas toman las decisiones finales.">
+<meta property="og:title" content="Zero Latitude · Laboratorio de IA en Ecuador">
+<meta property="og:description" content="Infraestructura de IA segura para empresas en Ecuador. La tecnología propone; las personas deciden.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script>try{const l=localStorage.getItem('zl-lang');if(l==='en'||l==='es'){document.documentElement.dataset.lang=l;document.documentElement.lang=l}}catch(e){}</script>
 </head>
 <body>
 
+<!--
+  HOW TO EDIT THE TEXT
+  Every piece of text appears twice, side by side:
+    <span data-l="es">Spanish</span><span data-l="en">English</span>
+  Change both. The ES / EN button in the top bar switches between them.
+-->
+
 <header class="nav band">
-  <a class="brand" href="/" aria-label="Zero Latitude home">
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="2" y1="16" x2="30" y2="16" stroke="var(--accent)" stroke-width="3"/></svg>
-    Zero Latitude
+  <a class="brand" href="/" aria-label="Zero Latitude">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--ink)"/><circle cx="16" cy="16" r="14" fill="none" stroke="var(--bg)" stroke-width="2.5" opacity=".9"/><line x1="3" y1="16" x2="29" y2="16" stroke="var(--sun)" stroke-width="3"/></svg>
+    <span>Zero Latitude</span>
   </a>
-  <nav>
-    <a href="#product">Product</a>
-    <a href="#how">How it works</a>
-    <a href="#contact">Contact</a>
-    <a class="btn ghost" href="https://app.zerolatitude.ai">Sign in</a>
+  <nav aria-label="Main">
+    <a href="#laboratorio"><span data-l="es">Laboratorio</span><span data-l="en">Lab</span></a>
+    <a href="#servicios"><span data-l="es">Servicios</span><span data-l="en">Services</span></a>
+    <a href="#walkin"><span data-l="es">Walk-in Count</span><span data-l="en">Walk-in Count</span></a>
+    <a href="#equipo"><span data-l="es">Equipo</span><span data-l="en">Team</span></a>
+    <button class="lang" type="button" id="lang-toggle" aria-label="Cambiar idioma / Change language"><span data-l="es">EN</span><span data-l="en">ES</span></button>
+    <a class="btn small" href="#contacto"><span data-l="es">Contáctenos</span><span data-l="en">Contact us</span></a>
   </nav>
 </header>
 
 <main>
-  <section class="hero band">
-    <div class="hero-text">
-      <h1>Know what's in your walk-in.</h1>
-      <p class="lede">Walk-in Count is inventory built for the cold room. Your team counts shelf by shelf on a phone, logs deliveries as they arrive, and sees what's running low before service starts.</p>
-      <div class="cta">
-        <a class="btn" href="mailto:marco@zerolatitude.ai?subject=Walk-in%20Count%20demo">Book a demo</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-      <p class="for">For hotels and restaurants.</p>
+
+<!-- 1. THE LAB -->
+<section class="hero band" id="laboratorio">
+  <div class="hero-text">
+    <p class="coord">0° 00′ 00″</p>
+    <h1><span data-l="es">Un laboratorio de inteligencia artificial en la mitad del mundo.</span><span data-l="en">An artificial intelligence lab at the middle of the world.</span></h1>
+    <p class="lede"><span data-l="es">Zero Latitude diseña y construye infraestructura de IA para empresas en Ecuador: sistemas seguros que convierten la operación de cada día en información para decidir mejor.</span><span data-l="en">Zero Latitude designs and builds AI infrastructure for companies in Ecuador: secure systems that turn everyday operations into information for better decisions.</span></p>
+    <p class="motto"><span data-l="es">La tecnología propone. Las personas deciden.</span><span data-l="en">Technology proposes. People decide.</span></p>
+    <div class="cta">
+      <a class="btn" href="#contacto"><span data-l="es">Hablemos de su empresa</span><span data-l="en">Talk to us about your company</span></a>
+      <a class="btn ghost" href="#walkin"><span data-l="es">Ver nuestro primer producto</span><span data-l="en">See our first product</span></a>
     </div>
+  </div>
+  <figure class="globe" aria-hidden="true">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id="g-sphere" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="var(--sphere-hi)"/><stop offset="1" stop-color="var(--sphere)"/></radialGradient>
+        <clipPath id="g-clip"><circle cx="300" cy="300" r="250"/></clipPath>
+      </defs>
+      <circle cx="300" cy="300" r="250" fill="url(#g-sphere)"/>
+      <g clip-path="url(#g-clip)" fill="none" stroke="var(--grid)" stroke-width="1.2" id="g-lines"></g>
+      <g clip-path="url(#g-clip)" id="g-net"></g>
+      <line x1="0" y1="300" x2="600" y2="300" stroke="var(--sun)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="300" cy="300" r="250" fill="none" stroke="var(--ink)" stroke-opacity=".18" stroke-width="1.5"/>
+      <g class="quito">
+        <circle cx="248" cy="302" r="16" fill="var(--sun)" opacity=".22"/>
+        <circle cx="248" cy="302" r="7" fill="var(--sun)" stroke="var(--bg)" stroke-width="3"/>
+        <text x="248" y="340" text-anchor="middle">Quito · 0°13′ S</text>
+      </g>
+    </svg>
+  </figure>
+</section>
 
-    <figure class="fig hero-fig" aria-label="Illustration of walk-in cooler shelves with tape labels showing counts, one item flagged low">
-      <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9e1e6"/><stop offset="1" stop-color="#aab6be"/></linearGradient>
-          <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e8f1f5"/><stop offset="1" stop-color="#c9dbe3"/></linearGradient>
-          <linearGradient id="pan" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef3f6"/><stop offset="1" stop-color="#b8c4cc"/></linearGradient>
-          <g id="tape"><rect x="-38" y="-10" width="76" height="20" rx="2" fill="#f3e7b8"/></g>
-        </defs>
-        <rect width="640" height="520" rx="18" fill="url(#wall)"/>
-        <g stroke="#b9cdd6" stroke-width="1">
-          <line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="260" x2="640" y2="260"/><line x1="0" y1="400" x2="640" y2="400"/>
-        </g>
-        <!-- uprights -->
-        <rect x="52" y="40" width="12" height="460" fill="url(#steel)"/>
-        <rect x="576" y="40" width="12" height="460" fill="url(#steel)"/>
-        <!-- shelves -->
-        <g fill="url(#steel)">
-          <rect x="44" y="170" width="552" height="12" rx="2"/>
-          <rect x="44" y="320" width="552" height="12" rx="2"/>
-          <rect x="44" y="470" width="552" height="12" rx="2"/>
-        </g>
-        <g fill="#000" opacity=".07"><rect x="44" y="182" width="552" height="8"/><rect x="44" y="332" width="552" height="8"/></g>
+<!-- 2. PRINCIPLES -->
+<section class="band principles" id="principios">
+  <div class="sec-head">
+    <h2><span data-l="es">Cuatro principios guían todo lo que construimos</span><span data-l="en">Four principles guide everything we build</span></h2>
+  </div>
+  <div class="grid4">
+    <article>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 42c2-10 8-14 16-14s14 4 16 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="4" fill="var(--sun)"/></svg>
+      <h3><span data-l="es">Las personas deciden</span><span data-l="en">People decide</span></h3>
+      <p><span data-l="es">La IA analiza, alerta y recomienda. Las decisiones importantes las toma su equipo. Solo automatizamos por completo un proceso cuando usted lo decide.</span><span data-l="en">AI analyses, alerts and recommends. Your team makes the important decisions. We only fully automate a process when you decide to.</span></p>
+    </article>
+    <article>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v12c0 10 7 17 16 20 9-3 16-10 16-20V11z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m17 24 5 5 9-10" fill="none" stroke="var(--sun)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3><span data-l="es">Seguridad ante todo</span><span data-l="en">Security first</span></h3>
+      <p><span data-l="es">Los datos de su empresa son lo primero que protegemos. Cada persona ve solo lo que necesita para su trabajo, y cada cambio queda registrado.</span><span data-l="en">Your company's data is the first thing we protect. Each person sees only what their job needs, and every change is recorded.</span></p>
+    </article>
+    <article>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 24h36" stroke="var(--sun)" stroke-width="3"/><path d="M24 6c-6 6-6 30 0 36M24 6c6 6 6 30 0 36" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <h3><span data-l="es">Hecho en Ecuador</span><span data-l="en">Built in Ecuador</span></h3>
+      <p><span data-l="es">Construimos para la forma en que se trabaja aquí: en español, en el teléfono y con la realidad de cada operación. Queremos que Ecuador lidere la IA aplicada en la región.</span><span data-l="en">We build for how people work here: in Spanish, on the phone, and around the reality of each operation. We want Ecuador to lead applied AI in the region.</span></p>
+    </article>
+    <article>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26 18 14l8 6 16-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 42h32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="8" r="4" fill="var(--sun)"/></svg>
+      <h3><span data-l="es">Ganamos si usted gana</span><span data-l="en">We win when you win</span></h3>
+      <p><span data-l="es">Nos medimos por los resultados de nuestros clientes, no por las horas facturadas. Buscamos relaciones largas, no proyectos de una sola vez.</span><span data-l="en">We measure ourselves by our clients' results, not hours billed. We look for long relationships, not one-off projects.</span></p>
+    </article>
+  </div>
+</section>
 
-        <!-- top shelf: hotel pans and a crate of milk -->
-        <g>
-          <path d="M84 112h140l-10 58H94z" fill="url(#pan)" stroke="#8d9ba4"/>
-          <rect x="80" y="106" width="148" height="10" rx="3" fill="#dfe7ec" stroke="#8d9ba4"/>
-          <path d="M246 112h140l-10 58H256z" fill="url(#pan)" stroke="#8d9ba4"/>
-          <rect x="242" y="106" width="148" height="10" rx="3" fill="#dfe7ec" stroke="#8d9ba4"/>
-          <rect x="410" y="86" width="150" height="84" rx="4" fill="#1f6f8b"/>
-          <g fill="#175a72"><rect x="420" y="96" width="30" height="28" rx="3"/><rect x="460" y="96" width="30" height="28" rx="3"/><rect x="500" y="96" width="30" height="28" rx="3"/></g>
-          <g fill="#f7fbfd"><rect x="424" y="70" width="22" height="40" rx="4"/><rect x="464" y="70" width="22" height="40" rx="4"/><rect x="504" y="70" width="22" height="40" rx="4"/></g>
-        </g>
-        <!-- middle shelf: vacuum packs, cream, box -->
-        <g>
-          <path d="M84 318c0-36 10-58 60-58s60 22 60 58z" fill="#d46a6a" opacity=".85"/>
-          <path d="M98 318c0-28 8-44 46-44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
-          <path d="M214 318c0-30 8-50 52-50s52 20 52 50z" fill="#c95b5b" opacity=".85"/>
-          <rect x="338" y="248" width="38" height="70" rx="6" fill="#f7fbfd" stroke="#9fb0ba"/>
-          <rect x="384" y="248" width="38" height="70" rx="6" fill="#f7fbfd" stroke="#9fb0ba"/>
-          <rect x="440" y="228" width="124" height="90" rx="3" fill="#c79a5b"/>
-          <rect x="440" y="228" width="124" height="16" fill="#b08447"/>
-        </g>
-        <!-- bottom shelf: produce crates -->
-        <g>
-          <rect x="84" y="396" width="150" height="74" rx="4" fill="#2f7d4f"/>
-          <g fill="#4fa26e"><circle cx="112" cy="394" r="16"/><circle cx="144" cy="390" r="17"/><circle cx="178" cy="394" r="16"/><circle cx="208" cy="392" r="15"/></g>
-          <rect x="254" y="396" width="150" height="74" rx="4" fill="#2f7d4f"/>
-          <g fill="#e2582c"><circle cx="282" cy="394" r="14"/><circle cx="312" cy="390" r="15"/><circle cx="344" cy="394" r="14"/><circle cx="374" cy="392" r="14"/></g>
-          <rect x="424" y="410" width="140" height="60" rx="4" fill="#dfe7ec" stroke="#8d9ba4"/>
-        </g>
+<!-- 3. SERVICES + METHOD -->
+<section class="band services" id="servicios">
+  <div class="sec-head split">
+    <h2><span data-l="es">Lo que hacemos</span><span data-l="en">What we do</span></h2>
+    <p><span data-l="es">Trabajamos con empresas medianas y grandes que quieren usar la IA en serio: con sus propios datos, en sus propios procesos y con resultados que se puedan medir.</span><span data-l="en">We work with mid-sized and large companies that want to use AI seriously: with their own data, in their own processes, and with results that can be measured.</span></p>
+  </div>
+  <div class="svc">
+    <article>
+      <span class="num">01</span>
+      <h3><span data-l="es">Infraestructura de IA a la medida</span><span data-l="en">Custom AI infrastructure</span></h3>
+      <p><span data-l="es">Sistemas construidos sobre los datos y procesos de su empresa, no plantillas genéricas. Desde la base de datos hasta la app que usa su personal.</span><span data-l="en">Systems built on your company's own data and processes, not generic templates. From the database to the app your staff uses.</span></p>
+    </article>
+    <article>
+      <span class="num">02</span>
+      <h3><span data-l="es">Inteligencia de negocio</span><span data-l="en">Business intelligence</span></h3>
+      <p><span data-l="es">Tableros y alertas que muestran dónde se gana y dónde se pierde dinero, a tiempo para actuar. Modelos que anticipan demanda y pedidos.</span><span data-l="en">Dashboards and alerts that show where money is made and lost, in time to act. Models that anticipate demand and orders.</span></p>
+    </article>
+    <article>
+      <span class="num">03</span>
+      <h3><span data-l="es">Automatización de procesos</span><span data-l="en">Process automation</span></h3>
+      <p><span data-l="es">Quitamos el papel, los mensajes sueltos y las hojas de cálculo del día a día, para que su equipo dedique su tiempo a lo que importa.</span><span data-l="en">We take paper, scattered messages and spreadsheets out of the daily routine, so your team spends its time on what matters.</span></p>
+    </article>
+    <article>
+      <span class="num">04</span>
+      <h3><span data-l="es">Consultoría y acompañamiento</span><span data-l="en">Consulting and support</span></h3>
+      <p><span data-l="es">Le ayudamos a decidir dónde la IA aporta valor real en su empresa y lo acompañamos en la implementación, directamente o junto a su consultora.</span><span data-l="en">We help you decide where AI adds real value in your company and stay with you through implementation, directly or alongside your consulting partner.</span></p>
+    </article>
+  </div>
 
-        <!-- tape labels -->
-        <g font-family="Permanent Marker, cursive" font-size="13" fill="#1b2a33" text-anchor="middle">
-          <use href="#tape" x="154" y="144"/><text x="154" y="149">Stock · 18 L</text>
-          <use href="#tape" x="316" y="144"/><text x="316" y="149">Rice · 6 kg</text>
-          <use href="#tape" x="485" y="150"/><text x="485" y="155">Milk · 24</text>
-          <use href="#tape" x="144" y="300"/><text x="144" y="305">Beef · 11 kg</text>
-          <use href="#tape" x="266" y="300"/><text x="266" y="305">Lamb · 7 kg</text>
-          <use href="#tape" x="502" y="282"/><text x="502" y="287">Butter · 30</text>
-          <use href="#tape" x="159" y="446"/><text x="159" y="451">Lettuce · 14</text>
-          <use href="#tape" x="329" y="446"/><text x="329" y="451">Tomato · 9 kg</text>
-        </g>
-        <!-- low stock flag -->
-        <g class="low">
-          <line x1="380" y1="248" x2="380" y2="214" stroke="var(--accent)" stroke-width="2"/>
-          <rect x="318" y="182" width="124" height="34" rx="17" fill="var(--accent)"/>
-          <text x="380" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="14" fill="#fff">Cream · 2 L low</text>
-        </g>
-      </svg>
-    </figure>
-  </section>
-
-  <section id="product" class="band product">
-    <h2>One app for everything in the cold room</h2>
-    <div class="grid4">
-      <article>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 18h14M17 25h14M17 32h8" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
-        <h3>Counts in minutes</h3>
-        <p>Walk the shelves in order and tap in quantities. The app remembers your layout, so every count follows the same path.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h26V14H6z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 20h7l4 6v4H32z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="34" r="4" fill="var(--accent)"/><circle cx="36" cy="34" r="4" fill="var(--accent)"/></svg>
-        <h3>Receiving</h3>
-        <p>Log deliveries at the door, check them against what was ordered, and stock levels update on the spot.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 34 8l6 6-26 26H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 40h32" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
-        <h3>Butchery yields</h3>
-        <p>Record what comes off each cut so you know the real cost per portion, not the invoice price.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-8 0-13 6-13 14v8l-4 6h34l-4-6v-8c0-8-5-14-13-14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="40" r="4" fill="var(--accent)"/></svg>
-        <h3>Low-stock alerts</h3>
-        <p>Set a par level per item. When a count drops below it, the right people see it in the app.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="how" class="band how">
-    <div class="how-head">
-      <h2>Set up in an afternoon</h2>
-      <p>No hardware to install. If your team has phones, they have Walk-in Count.</p>
-    </div>
-    <ol class="steps">
-      <li><span class="n">1</span><div><h3>Map your walk-in</h3><p>Add your shelves and the items on them, in the order your staff actually walk them.</p></div></li>
-      <li><span class="n">2</span><div><h3>Invite your team</h3><p>Chefs, stewards and managers each get their own login, and each role only sees what it needs.</p></div></li>
-      <li><span class="n">3</span><div><h3>Count and receive</h3><p>Daily counts and deliveries keep stock current, and history builds up for ordering and waste reviews.</p></div></li>
+  <div class="method">
+    <h3 class="method-title"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></h3>
+    <ol>
+      <li><b><span data-l="es">Entender</span><span data-l="en">Understand</span></b><span data-l="es">Vamos a su operación y vemos cómo se trabaja de verdad.</span><span data-l="en">We visit your operation and see how work really happens.</span></li>
+      <li><b><span data-l="es">Medir</span><span data-l="en">Measure</span></b><span data-l="es">Registramos su punto de partida para comparar después.</span><span data-l="en">We record your starting point to compare against later.</span></li>
+      <li><b><span data-l="es">Construir</span><span data-l="en">Build</span></b><span data-l="es">Prototipamos rápido y probamos con su equipo real.</span><span data-l="en">We prototype quickly and test with your real team.</span></li>
+      <li><b><span data-l="es">Acompañar</span><span data-l="en">Stay with you</span></b><span data-l="es">Seguimos midiendo y mejorando mientras el sistema esté en uso.</span><span data-l="en">We keep measuring and improving for as long as the system is in use.</span></li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="band contact">
+<!-- 4. SECURITY -->
+<section class="band security" id="seguridad">
+  <div class="sec-text">
+    <h2><span data-l="es">La seguridad de sus datos va primero</span><span data-l="en">Your data's security comes first</span></h2>
+    <p><span data-l="es">Antes de hablar de inteligencia artificial, hablamos de quién puede ver qué. Cada sistema que entregamos se diseña desde el inicio para proteger la información de su empresa y de sus clientes.</span><span data-l="en">Before we talk about artificial intelligence, we talk about who can see what. Every system we deliver is designed from the start to protect your company's and your customers' information.</span></p>
+  </div>
+  <ul class="checks">
+    <li><b><span data-l="es">Acceso por rol</span><span data-l="en">Role-based access</span></b><span data-l="es">Cada persona entra con su propia cuenta y ve solo su área y sus tareas.</span><span data-l="en">Everyone signs in with their own account and sees only their area and tasks.</span></li>
+    <li><b><span data-l="es">Datos sensibles protegidos</span><span data-l="en">Sensitive data protected</span></b><span data-l="es">Costos y montos se ocultan en la base de datos, no solo en la pantalla.</span><span data-l="en">Costs and amounts are hidden in the database itself, not just on screen.</span></li>
+    <li><b><span data-l="es">Todo queda registrado</span><span data-l="en">Everything is recorded</span></b><span data-l="es">Los registros se bloquean al guardarse; toda corrección pide un motivo y queda en el historial.</span><span data-l="en">Records lock when saved; every correction needs a reason and stays in the history.</span></li>
+    <li><b><span data-l="es">Información cifrada</span><span data-l="en">Encrypted information</span></b><span data-l="es">Los datos viajan y se guardan cifrados.</span><span data-l="en">Data is encrypted in transit and at rest.</span></li>
+    <li><b><span data-l="es">Sus datos son suyos</span><span data-l="en">Your data is yours</span></b><span data-l="es">Trabajamos bajo la Ley Orgánica de Protección de Datos Personales de Ecuador.</span><span data-l="en">We work under Ecuador's Personal Data Protection Law (LOPDP).</span></li>
+  </ul>
+</section>
+
+<!-- 5. FIRST PRODUCT -->
+<section class="band product" id="walkin">
+  <div class="prod-head">
+    <p class="kicker"><span data-l="es">Nuestro primer producto</span><span data-l="en">Our first product</span></p>
+    <h2>Walk-in Count</h2>
+    <p class="thesis"><span data-l="es">En hoteles y restaurantes, el dinero no se pierde de golpe. Se pierde de a poco: en una entrega que llega incompleta, en un corte mal aprovechado, en un conteo que nadie revisa. Walk-in Count hace visible cada una de esas fugas, en el momento en que ocurren.</span><span data-l="en">In hotels and restaurants, money isn't lost all at once. It leaks away: a delivery that arrives short, a cut that's poorly trimmed, a count nobody checks. Walk-in Count makes each of those leaks visible the moment it happens.</span></p>
+  </div>
+
+  <div class="prod-body">
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <p class="ph-title"><span data-l="es">Recepción</span><span data-l="en">Receiving</span></p>
+        <div class="ph-line short"><span><span data-l="es">Lomo de res</span><span data-l="en">Beef loin</span></span><span>9,1 / 10 kg</span></div>
+        <div class="ph-line"><span><span data-l="es">Pechuga de pollo</span><span data-l="en">Chicken breast</span></span><span>12 / 12 kg</span></div>
+        <div class="ph-line"><span><span data-l="es">Leche entera</span><span data-l="en">Whole milk</span></span><span>24 / 24 L</span></div>
+        <div class="ph-alert"><span data-l="es">La res llegó 0,9 kg por debajo de la factura. Compras recibe la foto y la lectura de la báscula.</span><span data-l="en">Beef arrived 0.9 kg short of the invoice. Purchasing gets the photo and the scale reading.</span></div>
+        <p class="ph-title sm"><span data-l="es">Rendimiento de carnicería</span><span data-l="en">Butchery yield</span></p>
+        <div class="ph-bar"><i style="width:72%"></i><b style="left:75%"></b></div>
+        <div class="ph-cap"><span>72 %</span><span><span data-l="es">meta 75 %</span><span data-l="en">target 75%</span></span></div>
+        <div class="ph-btn"><span data-l="es">Aceptar entrega</span><span data-l="en">Accept delivery</span></div>
+      </div>
+    </div>
+
+    <div class="features">
+      <article><h3><span data-l="es">Recepción con báscula</span><span data-l="en">Receiving on the scale</span></h3><p><span data-l="es">La IA lee la foto de la factura; cada producto se pesa y se compara. Los faltantes se detectan en la puerta, no a fin de mes.</span><span data-l="en">AI reads the invoice photo; each item is weighed and compared. Shortfalls are caught at the door, not at month end.</span></p></article>
+      <article><h3><span data-l="es">Rendimiento de carnicería</span><span data-l="en">Butchery yield</span></h3><p><span data-l="es">Cuánto de cada corte se convierte en porciones servibles, comparado con la meta de cada producto.</span><span data-l="en">How much of each cut becomes servable portions, compared with each product's target.</span></p></article>
+      <article><h3><span data-l="es">Conteos por turno y bares</span><span data-l="en">Shift and bar counts</span></h3><p><span data-l="es">Conteos por voz o por teclado, entrega de turno y botellas abiertas pesadas para saber cuánto queda.</span><span data-l="en">Counts by voice or keyboard, shift handovers, and open bottles weighed to know exactly what's left.</span></p></article>
+      <article><h3><span data-l="es">Desperdicio y vencimientos</span><span data-l="en">Waste and expiry</span></h3><p><span data-l="es">Peso diario del desperdicio y alertas antes de que un producto venza en bodega.</span><span data-l="en">Daily waste weight, and alerts before a product expires in the storeroom.</span></p></article>
+      <article><h3><span data-l="es">Modelos predictivos</span><span data-l="en">Predictive models</span></h3><p><span data-l="es">Pedidos sugeridos a partir del consumo real, para comprar lo justo y mover stock entre sedes antes de comprar más.</span><span data-l="en">Suggested orders from real usage, to buy what's needed and move stock between locations before buying more.</span></p></article>
+      <article><h3><span data-l="es">Un tablero para gerencia</span><span data-l="en">One dashboard for management</span></h3><p><span data-l="es">Gerencia, finanzas y el chef ven el dinero recuperado por área y los problemas por turno. El personal ve sus tareas, sin montos.</span><span data-l="en">Management, finance and the chef see money caught by area and issues by shift. Staff see their tasks, without amounts.</span></p></article>
+    </div>
+  </div>
+
+  <div class="value">
     <div>
-      <h2>See it on your own walk-in</h2>
-      <p>We'll walk you through Walk-in Count with your kitchen in mind and set up a trial for your team.</p>
+      <h3><span data-l="es">Le quitamos el peso de encima</span><span data-l="en">We take the weight off your shoulders</span></h3>
+      <p><span data-l="es">Instalamos el sistema, configuramos sus áreas y productos, capacitamos a su equipo y medimos su punto de partida. Después le mostramos, en dinero, cuánto se recuperó.</span><span data-l="en">We install the system, set up your areas and products, train your team and measure your starting point. Then we show you, in money, how much was recovered.</span></p>
     </div>
-    <div class="contact-card">
-      <a class="btn big" href="mailto:marco@zerolatitude.ai?subject=Walk-in%20Count%20demo">Email us for a demo</a>
-      <p><a href="mailto:marco@zerolatitude.ai">marco@zerolatitude.ai</a></p>
-      <p class="muted">Already a customer? <a href="https://app.zerolatitude.ai">Sign in to the app</a></p>
-    </div>
-  </section>
+    <ul class="tags">
+      <li><span data-l="es">En español</span><span data-l="en">In Spanish</span></li>
+      <li><span data-l="es">En el teléfono</span><span data-l="en">On the phone</span></li>
+      <li><span data-l="es">Sin instalar nada</span><span data-l="en">Nothing to install</span></li>
+      <li><span data-l="es">Hoteles y restaurantes</span><span data-l="en">Hotels and restaurants</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. FIRST PROJECTS -->
+<section class="band clients">
+  <h2><span data-l="es">Donde ya estamos trabajando</span><span data-l="en">Where we're already working</span></h2>
+  <div class="client-grid">
+    <article>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="46" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><g fill="var(--sun)"><rect x="20" y="18" width="6" height="6"/><rect x="38" y="18" width="6" height="6"/><rect x="20" y="30" width="6" height="6"/><rect x="38" y="30" width="6" height="6"/></g><rect x="27" y="42" width="10" height="14" fill="currentColor"/></svg>
+      <div>
+        <h3><span data-l="es">Un hotel internacional en Quito</span><span data-l="en">An international hotel in Quito</span></h3>
+        <p><span data-l="es">Recepción con báscula, carnicería, bodega satélite, bares y desperdicio del desayuno, con un tablero para gerencia, finanzas y cocina.</span><span data-l="en">Scale-checked receiving, butchery, satellite storeroom, bars and breakfast waste, with a dashboard for management, finance and the kitchen.</span></p>
+      </div>
+    </article>
+    <article>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34c10-14 30-16 44-2-14 14-34 12-44-2z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m52 32 6-8v16z" fill="currentColor"/><circle cx="20" cy="31" r="3" fill="var(--sun)"/></svg>
+      <div>
+        <h3><span data-l="es">Un grupo de restaurantes de mariscos</span><span data-l="en">A seafood restaurant group</span></h3>
+        <p><span data-l="es">El control diario de productos pasó del papel y WhatsApp a un sistema con revisión automática de cálculos y pedidos sugeridos por sede.</span><span data-l="en">Daily product control moved from paper and WhatsApp to a system with automatic math checks and suggested orders per location.</span></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 7. COMMITMENT -->
+<section class="band promise">
+  <div class="promise-inner">
+    <h2><span data-l="es">Si no funciona para usted, no queremos su dinero.</span><span data-l="en">If it doesn't work for you, we don't want your money.</span></h2>
+    <p><span data-l="es">Nuestro compromiso es simple: empezamos midiendo juntos y la relación continúa porque los resultados están ahí. Preferimos ganarnos su confianza con el tiempo antes que cerrar una venta.</span><span data-l="en">Our commitment is simple: we start by measuring together, and the relationship continues because the results are there. We'd rather earn your trust over time than close a sale.</span></p>
+  </div>
+</section>
+
+<!-- 8. TEAM -->
+<section class="band team" id="equipo">
+  <div class="sec-head">
+    <h2><span data-l="es">Personas detrás de la tecnología</span><span data-l="en">The people behind the technology</span></h2>
+    <p><span data-l="es">Amamos la inteligencia artificial y creemos que es el futuro. Pero Zero Latitude la dirigen personas, y cada cliente habla con nosotros directamente.</span><span data-l="en">We love artificial intelligence and believe it's the future. But Zero Latitude is run by people, and every client talks to us directly.</span></p>
+  </div>
+  <div class="people">
+    <article>
+      <!-- Replace with <img src="/marco.jpg" alt="Marco Fiallo"> when the photo is ready -->
+      <div class="avatar">MF</div>
+      <div>
+        <h3>Marco Fiallo</h3>
+        <p class="role"><span data-l="es">Cofundador · Clientes y estrategia</span><span data-l="en">Co-founder · Clients and strategy</span></p>
+        <p><span data-l="es">Lidera la relación con cada cliente: entiende su operación, define qué medir y se asegura de que el proyecto dé resultados. Se formó en agentes de IA con el curso CS329A, Self-Improving AI Agents, de Stanford Online.</span><span data-l="en">Leads every client relationship: understands the operation, defines what to measure and makes sure the project delivers. He studied AI agents through Stanford Online's CS329A course, Self-Improving AI Agents.</span></p>
+      </div>
+    </article>
+    <article>
+      <!-- Replace with <img src="/jose.jpg" alt="Jose Alvarado"> when the photo is ready -->
+      <div class="avatar">JA</div>
+      <div>
+        <h3>Jose Alvarado</h3>
+        <p class="role"><span data-l="es">Cofundador · Tecnología</span><span data-l="en">Co-founder · Technology</span></p>
+        <p><span data-l="es">Diseña y construye los sistemas de Zero Latitude, desde la base de datos y la seguridad hasta la app que usa el personal. Creó Walk-in Count de principio a fin.</span><span data-l="en">Designs and builds Zero Latitude's systems, from the database and security to the app staff use every day. He built Walk-in Count end to end.</span></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 9. CONTACT -->
+<section class="band contact" id="contacto">
+  <div>
+    <h2><span data-l="es">Conversemos sobre su empresa</span><span data-l="en">Let's talk about your company</span></h2>
+    <p><span data-l="es">Cuéntenos cómo trabaja hoy y dónde siente que se le escapa tiempo o dinero. Le respondemos personalmente.</span><span data-l="en">Tell us how you work today and where you feel time or money slipping away. We'll reply personally.</span></p>
+  </div>
+  <div class="contact-card">
+    <a class="btn big light" href="mailto:marco@zerolatitude.ai?subject=Zero%20Latitude"><span data-l="es">Escríbanos</span><span data-l="en">Email us</span></a>
+    <a class="mail" href="mailto:marco@zerolatitude.ai">marco@zerolatitude.ai</a>
+    <p class="small"><span data-l="es">¿Ya es cliente?</span><span data-l="en">Already a client?</span> <a href="https://app.zerolatitude.ai"><span data-l="es">Ingrese a Walk-in Count</span><span data-l="en">Sign in to Walk-in Count</span></a></p>
+  </div>
+</section>
 </main>
 
 <footer class="band foot">
-  <span>© <span id="yr">2026</span> Zero Latitude</span>
-  <span><a href="mailto:marco@zerolatitude.ai">marco@zerolatitude.ai</a> · <a href="https://app.zerolatitude.ai">app.zerolatitude.ai</a></span>
+  <div class="foot-brand">
+    <strong>Zero Latitude</strong>
+    <span><span data-l="es">Laboratorio de IA · Ecuador</span><span data-l="en">AI lab · Ecuador</span></span>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="#laboratorio"><span data-l="es">Laboratorio</span><span data-l="en">Lab</span></a>
+    <a href="#servicios"><span data-l="es">Servicios</span><span data-l="en">Services</span></a>
+    <a href="#seguridad"><span data-l="es">Seguridad</span><span data-l="en">Security</span></a>
+    <a href="#walkin">Walk-in Count</a>
+    <a href="#equipo"><span data-l="es">Equipo</span><span data-l="en">Team</span></a>
+    <a href="mailto:marco@zerolatitude.ai">marco@zerolatitude.ai</a>
+  </nav>
+  <p class="copy">© <span id="yr">2026</span> Zero Latitude</p>
 </footer>
-<script>{const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+
+<script>
+{
+  const root = document.documentElement;
+  const btn = document.getElementById('lang-toggle');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.lang === 'es' ? 'en' : 'es';
+    root.dataset.lang = next; root.lang = next;
+    try { localStorage.setItem('zl-lang', next); } catch (e) {}
+  });
+  const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  // Globe: latitude and longitude lines, and a small network of points.
+  const ns = 'http://www.w3.org/2000/svg';
+  const lines = document.getElementById('g-lines');
+  const net = document.getElementById('g-net');
+  const R = 250, C = 300, tilt = 0.18;
+  let out = '';
+  for (const lat of [-60, -40, -20, 20, 40, 60]) {
+    const y = C - R * Math.sin(lat * Math.PI / 180);
+    const rx = R * Math.cos(lat * Math.PI / 180);
+    out += `<ellipse cx="${C}" cy="${y}" rx="${rx}" ry="${rx * tilt}"/>`;
+  }
+  for (const lon of [-75, -50, -25, 0, 25, 50, 75]) {
+    out += `<ellipse cx="${C}" cy="${C}" rx="${Math.abs(R * Math.sin(lon * Math.PI / 180))}" ry="${R}"/>`;
+  }
+  lines.innerHTML = out;
+  let s = 7, pts = [];
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 26; i++) {
+    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * (R - 30);
+    pts.push([C + r * Math.cos(a), C + r * Math.sin(a) * 0.95]);
+  }
+  pts.push([248, 302]);
+  let g = '';
+  pts.forEach((p, i) => {
+    const near = pts.map((q, j) => [j, Math.hypot(p[0] - q[0], p[1] - q[1])]).filter(x => x[0] !== i).sort((a, b) => a[1] - b[1]).slice(0, 2);
+    for (const [j, d] of near) if (j > i && d < 150) g += `<line x1="${p[0]}" y1="${p[1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="var(--net)" stroke-width="1" stroke-opacity=".45"/>`;
+  });
+  pts.slice(0, -1).forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--net)" fill-opacity=".8"/>`; });
+  net.innerHTML = g;
+}
+</script>
 </body>
 </html>
